@@ -1,7 +1,7 @@
 package com.Horacio.Navarrete.model;
 
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -10,19 +10,23 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 
-public class eventoModel {
-    @NotBlank
+public class Evento {
+    private long id;
+    
+    @NotBlank (message = "El nombre no puede estar vacío")
     private String nombre;
 
-    @NotBlank
+    @NotBlank (message = "El tipo de evento no puede estar vacío")
     private String tipoEvento;
 
-    @NotBlank
+    @NotBlank (message = "La fecha no puede estar vacía")
     private String fecha;
 
-    @NotEmpty
+    @Positive (message = "La cantidad tiene que ser superior a 0") 
     private int cantidad;
 
-    @NotBlank
+    @NotBlank (message = "La ubicación no puede estar vacío")
     private String ubicacion; 
+
+    
 }

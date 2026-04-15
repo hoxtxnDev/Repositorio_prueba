@@ -4,44 +4,35 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestAttribute;
-import org.springframework.web.bind.annotation.RequestBody;
-
 import com.Horacio.Navarrete.model.Evento;
-
-import jakarta.validation.Valid;
 
 @Service
 public class eventoService {
     @Autowired
-    private EventoRepository eventoRepository;
+    private com.Horacio.Navarrete.repository.eventoRepository eventoRepository;
 
-    public List<Evento> Listar(){
-        return Service.Listar();
+    public List<Evento> ObtenerEventos(){
+        return eventoRepository.ObtenerEventos();
     }
 
-    @Autowired
-    @GetMapping ("/{id}")
-    public String obtenerEventoPorId(long id){
-        return "Obtener evento por ID";
+    public Evento buscarPorIDEvento(long id){
+        return eventoRepository.buscarPorIDEvento(id);
     }
 
-    @PostMapping
-    public Evento crearEvento(@RequestBody @Valid Evento evento){
-        return  Service.crearEvento(evento);
+    public Evento actualizarEvento(long id, Evento nuevo){
+        return eventoRepository.actualizarEvento(id, nuevo);
     }
 
-    @PostMapping
-    public String actualizarEvento(@PathVariable String id){
-        return "Actualizar evento";
+    public Evento eliminarEvento(long id){
+        return eventoRepository.eliminarEvento(id);
     }
 
-    @GetMapping ("/{id}")
-    public eventoService eliminarEvento(@PathVariable long id){
-        return service.eliminarEvento(id);
+    public Evento guarEvento(Evento evento){
+        return eventoRepository.guarEvento(evento);
+    }
+
+    public List<Evento> buscarPorTipEventos(String tipoEvento){
+        return eventoRepository.buscarPorTipEventos(tipoEvento);
     }
 
 
